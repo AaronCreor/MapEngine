@@ -1,0 +1,33 @@
+<UserControl x:Class="MapEngine.App.Controls.MapCanvasView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d">
+    <Grid x:Name="RootGrid" Background="#F7F3ED">
+        <Border Margin="0"
+                Padding="14"
+                Background="#FFFDF8"
+                BorderBrush="#D6C6A5"
+                BorderThickness="1"
+                CornerRadius="18">
+            <Viewbox x:Name="MapViewbox" Stretch="Uniform">
+                <Canvas x:Name="MapCanvas" ClipToBounds="True" />
+            </Viewbox>
+        </Border>
+
+        <Border x:Name="LegendBorder"
+                MaxWidth="320"
+                Margin="24"
+                Padding="14"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Bottom"
+                Background="#FDFCF8"
+                BorderBrush="#2B2B2B"
+                BorderThickness="1"
+                CornerRadius="12"
+                Visibility="Collapsed">
+            <StackPanel x:Name="LegendStackPanel" />
+        </Border>
+    </Grid>
+</UserControl>

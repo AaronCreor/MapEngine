@@ -1,0 +1,46 @@
+# Build output
+bin/
+obj/
+out/
+publish/
+artifacts/
+
+# User and IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Rider / ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Logs
+*.log
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Test results and coverage
+TestResults/
+*.trx
+coverage/
+coverage.*
+
+# Local publish artifacts
+*.zip
+
+# OS-generated files
+Thumbs.db
+Desktop.ini
+
+# Generated caches
+*.cache
+*.pidb
+*.svclog

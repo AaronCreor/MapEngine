@@ -1,0 +1,48 @@
+name: Build Portable Artifact
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-portable:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Restore
+        run: dotnet restore MapEngine.sln
+
+      - name: Build
+        run: dotnet build MapEngine.sln --configuration Release --no-restore
+
+      - name: Run regression harness
+        run: dotnet run --project tests/MapEngine.Core.Tests/MapEngine.Core.Tests.csproj --configuration Release --no-build
+
+      - name: Publish portable app
+        run: dotnet publish src/MapEngine.App/MapEngine.App.csproj --configuration Release --runtime win-x64 --self-contained true --output publish/MapEngine-win-x64
+
+      - name: Include repository docs
+        shell: pwsh
+        run: Copy-Item README.MD publish/MapEngine-win-x64/README.MD -Force
+
+      - name: Archive artifact
+        shell: pwsh
+        run: Compress-Archive -Path publish/MapEngine-win-x64/* -DestinationPath publish/MapEngine-win-x64-portable.zip -Force
+
+      - name: Upload portable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MapEngine-win-x64-portable
+          path: publish/MapEngine-win-x64-portable.zip
